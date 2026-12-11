@@ -245,7 +245,7 @@ function watchAd(){
   let sec=0;let bar=document.getElementById("adBar");let txt=document.getElementById("adTimer");
   let iv=setInterval(()=>{sec++;bar.style.width=(sec/30*100)+"%";txt.innerText=(30-sec)+" সেকেন্ড বাকি";if(sec>=30){clearInterval(iv);txt.innerText="✅ শেষ! এখন ক্লেইম করো";document.getElementById("adClaimBtn").disabled=false}},1000)
 }
-function getMyRefLink(){if(!users[current])return "";return "https://mkmizankhan767-beep.github.io/earn999/?ref="+users[current].myId}
+function getMyRefLink(){if(!users[current])return "";return "https://mkmizankhan767-beep.github.io/earn999/download.html?ref="+users[current].myId}
 function copyRefLink(){navigator.clipboard.writeText(getMyRefLink()).then(()=>alert("✅ রেফার লিংক কপি হইছে!"))}
 function shareRef(){window.open("https://wa.me/?text="+encodeURIComponent("🔥 Earn999 এ জয়েন করো! "+getMyRefLink()),"_blank")}
 async function deposit(){let amt=document.getElementById("depAmount").value,trx=document.getElementById("depTrx").value.trim(),method=document.getElementById("depMethod").value;if(!trx){alert("TrxID দাও");return}await saveDeposit({phone:current,amount:amt,trx:trx,method:method,status:"Pending"});alert("✅ ডিপোজিট গেছে! Admin Approve করলেই "+(amt>=150?"🔵 Verified হয়ে যাবা!":"টাকা যোগ হবে।"));updateAll()}
