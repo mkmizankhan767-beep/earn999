@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earn999 App Download</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#070B14;color:#fff;text-align:center;font-family:sans-serif;padding:30px 18px}
+  .box{max-width:420px;margin:0 auto;background:#0F172A;border:1px solid #1E293B;border-radius:20px;padding:28px 20px}
+  .logo{font-size:48px}
+  h2{margin:10px 0 6px;font-size:22px}
+  p{color:#94A3B8;font-size:14px;line-height:1.6}
+  .btn{display:inline-block;background:#FFD700;color:#000;padding:15px 22px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:12px;font-size:16px;width:100%}
+  .btn2{display:inline-block;background:#1E293B;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;margin-top:10px;font-size:14px;width:100%}
+  .step{background:#1E293B;border-radius:12px;padding:12px;text-align:left;margin-top:14px;font-size:13px;line-height:1.7}
+  .step b{color:#FFD700}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">💰</div>
+  <h2>Earn999 App ডাউনলোড হচ্ছে...</h2>
+  <p>১ সেকেন্ডের মধ্যে ডাউনলোড শুরু হবে।<br>শুরু না হলে নিচের বাটনে চাপ দাও।</p>
+
+  <a id="dl" href="_Earn999_20480710.apk" download class="btn">📲 APK ডাউনলোড করো</a>
+  <a href="index.html" class="btn2">🌐 ব্রাউজারে App খোলো</a>
+
+  <div class="step">
+    <b>Install করার নিয়ম:</b><br>
+    1. ডাউনলোড শেষ হলে APK ফাইলটা খোলো<br>
+    2. <b>Install</b> এ চাপ দাও<br>
+    3. যদি <b>"Unknown sources"</b> চায়, তাহলে <b>Allow</b> করে দাও<br>
+    4. App খুলে অ্যাকাউন্ট বানাও আর ইনকাম শুরু করো ✨
+  </div>
+  <p id="refMsg" style="color:#4ADE80;font-weight:700"></p>
+</div>
+
+<script>
+  // ১. রেফার কোড সেভ করা
+  let ref = new URLSearchParams(window.location.search).get("ref");
+  if(ref){
+    localStorage.setItem("earn999_ref", ref);
+    document.getElementById("refMsg").innerText = "✅ রেফার কোড সেভ হয়েছে: " + ref;
+  }
+
+  // ২. লিংকে ঢুকলেই অটো ডাউনলোড
+  window.addEventListener('load', ()=>{
+    setTimeout(()=>{ 
+      document.getElementById('dl').click(); 
+    }, 1000);
+  });
+</script>
+</body>
+</html>
