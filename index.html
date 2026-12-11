@@ -113,7 +113,7 @@ const YOUTUBE_LINK = "https://www.youtube.com/@earn999-w2e-r3o";
 <div class="task"><b>📢 Telegram চ্যানেলে জয়েন করো</b><br><small class="muted">+১০ টাকা • জীবনে ১ বার</small><br><button class="btn gold" onclick="openTaskLink('https://t.me/freeearnmizan')">1. চ্যানেল খুলো ↗️</button><input id="proofTelegram" placeholder="তোমার Telegram @username"><button class="btn" id="btnTelegram" onclick="submitOneTimeTask('Telegram Join',10,'proofTelegram')">2. প্রমাণ পাঠাও</button><p class="muted" id="statusTelegram"></p></div>
 <div class="task"><b>👍 Facebook পেজে ফলো করো</b><br><small class="muted">+১০ টাকা • জীবনে ১ বার</small><br><button class="btn gold" onclick="openTaskLink('https://facebook.com/earn999')">1. Facebook খুলো ↗️</button><input id="proofFacebook" placeholder="তোমার Facebook নাম / লিংক"><button class="btn" id="btnFacebook" onclick="submitOneTimeTask('Facebook Follow',10,'proofFacebook')">2. প্রমাণ পাঠাও</button><p class="muted" id="statusFacebook"></p></div>
 <div class="task"><b>▶️ YouTube সাবস্ক্রাইব করো</b><br><small class="muted">+১০ টাকা • জীবনে ১ বার</small><br><button class="btn gold" onclick="openYoutube()">1. YouTube খুলো ↗️</button><input id="proofYoutube" placeholder="তোমার YouTube @username"><button class="btn" id="btnYoutube" onclick="submitOneTimeTask('Youtube Subscribe',10,'proofYoutube')">2. প্রমাণ পাঠাও</button><p class="muted" id="statusYoutube"></p></div>
-<div class="task"><b>📺 অ্যাড দেখো - ৩০ সেকেন্ড</b><br><small class="muted">+৩ টাকা • দিনে ১ বার</small><br><div class="timerBar"><div id="adBar"></div></div><p class="muted" id="adTimer">৩০ সেকেন্ড দেখা বাকি</p><button class="btn purple" id="adBtn" onclick="watchAd()">▶️ অ্যাড দেখা শুরু করো</button><button class="btn" id="adClaimBtn" disabled onclick="submitTask('Ad Watch',3,'')">✅ ক্লেইম করো</button></div>
+<div class="task"><b>📺 অ্যাড দেখো - ৩০ সেকেন্ড</b><br><small class="muted">+৩ টাকা • যত ইচ্ছা ততবার ♾️</small><br><div class="timerBar"><div id="adBar"></div></div><p class="muted" id="adTimer">৩০ সেকেন্ড দেখা বাকি</p><button class="btn purple" id="adBtn" onclick="watchAd()">▶️ অ্যাড দেখা শুরু করো</button><button class="btn" id="adClaimBtn" disabled onclick="submitTask('Ad Watch',3,'')">✅ ক্লেইম করো</button></div>
 <div class="task"><b>📝 ফেসবুকে Earn999 নিয়ে পোস্ট করো</b><br><small class="muted">+২০ টাকা • দিনে ১ বার</small><br><input id="proof3" placeholder="পোস্টের লিংক দাও"><button class="btn" onclick="submitTask('Facebook Post',20,'proof3')">প্রমাণ পাঠাও</button></div></div>
 <div class="card" style="border:1px solid #C084FC55"><h3>👥 রেফার</h3><p class="muted">তোমার লিংক দিয়ে কেউ বানালেই <b style="color:#00E676">+২০ টাকা</b> + ডিপোজিটে <b style="color:#FFC107">১০% কমিশন</b></p><div class="copyBox" style="border-color:#C084FC"><div style="word-break:break-all;font-size:13px;color:#C084FC" id="myRefLink">লোড হচ্ছে...</div><button onclick="copyRefLink()" class="copyBtn" style="background:linear-gradient(180deg,#C084FC,#7C3AED);color:#fff">📋 কপি</button></div><p class="muted" id="myRef">-</p><p class="muted" id="refStats">-</p><button class="btn purple" onclick="copyRefLink()">🔗 রেফার লিংক কপি করো</button><button class="btn gold" onclick="shareRef()">📲 WhatsApp এ শেয়ার করো</button></div>
 <div class="card"><h3>⏳ আমার Pending টাস্ক</h3><div id="myTasks" class="muted">লোড হচ্ছে...</div></div>
@@ -218,14 +218,33 @@ async function addBal(v){users[current].bal+=v;await saveUser(current);openApp()
 async function daily(){let u=users[current];if(u.lastDaily===todayStr()){alert("আজকের বোনাস নেওয়া হয়ে গেছে");return}u.lastDaily=todayStr();addBal(5);alert("🎉 +৫ টাকা!")}
 async function submitOneTimeTask(name,amount,proofId){let proof=document.getElementById(proofId).value.trim();if(!proof){alert("❌ প্রমাণ দাও!");return}let already=tasks.find(t=>t.phone===current&&t.name===name);if(already){alert("❌ তুমি এই টাস্কটা আগেই করছো!");return}await saveTask({phone:current,name:name,amount:amount,proof:proof,status:"⏳ Pending",date:todayStr(),oneTime:true});updateOneTimeButtons();updateAll();alert("✅ প্রমাণ পাঠানো হইছে! Admin Approve করলে টাকা পাবা।")}
 function updateOneTimeButtons(){let map={'Telegram Join':['btnTelegram','statusTelegram','proofTelegram'],'Facebook Follow':['btnFacebook','statusFacebook','proofFacebook'],'Youtube Subscribe':['btnYoutube','statusYoutube','proofYoutube']};for(let name in map){let done=tasks.find(t=>t.phone===current&&t.name===name);let btn=document.getElementById(map[name][0]),st=document.getElementById(map[name][1]),inp=document.getElementById(map[name][2]);if(done&&btn){btn.disabled=true;btn.innerText="✅ হয়ে গেছে";if(inp)inp.disabled=true;if(st){st.innerText="✅ আগেই করছো - "+done.status;st.style.color="#00E676"}}}}
-async function submitTask(name,amount,proofId){let proof=proofId?document.getElementById(proofId).value.trim():"Ad Watched 30s";if(proofId&&!proof){alert("❌ প্রমাণ দাও!");return}let already=tasks.find(t=>t.phone===current&&t.name===name&&t.date===todayStr());if(already){alert("❌ আজকে পাঠাইছো!");return}await saveTask({phone:current,name:name,amount:amount,proof:proof,status:"⏳ Pending",date:todayStr()});updateAll();alert("✅ পাঠানো হইছে!")}
+async function submitTask(name,amount,proofId){
+  let proof=proofId?document.getElementById(proofId).value.trim():"Ad Watched 30s";
+  if(proofId&&!proof){alert("❌ প্রমাণ দাও!");return}
+  // ★★★ অ্যাড দেখা - যত ইচ্ছা ততবার, কোনো লিমিট নাই ★★★
+  if(name!=="Ad Watch"){
+    let already=tasks.find(t=>t.phone===current&&t.name===name&&t.date===todayStr());
+    if(already){alert("❌ আজকে পাঠাইছো!");return}
+  }
+  await saveTask({phone:current,name:name,amount:amount,proof:proof,status:"⏳ Pending",date:todayStr()});
+  updateAll();
+  alert("✅ পাঠানো হইছে!");
+
+  // অ্যাডের পর আবার দেখার জন্য রিসেট
+  if(name==="Ad Watch"){
+    document.getElementById("adBar").style.width="0%";
+    document.getElementById("adTimer").innerText="৩০ সেকেন্ড দেখা বাকি";
+    document.getElementById("adClaimBtn").disabled=true;
+    document.getElementById("adBtn").disabled=false;
+  }
+  }
 function copyAdminNumber(){navigator.clipboard.writeText(document.getElementById("adminNumber").innerText.trim()).then(()=>alert("✅ কপি হইছে"))}
 function watchAd(){
-  window.open('https://uplcm.com/4/12468709'); // <-- এই ১ লাইন
+  window.open('https://uplcm.com/4/12468709','_blank');
   let btn=document.getElementById("adBtn");btn.disabled=true;
   let sec=0;let bar=document.getElementById("adBar");let txt=document.getElementById("adTimer");
   let iv=setInterval(()=>{sec++;bar.style.width=(sec/30*100)+"%";txt.innerText=(30-sec)+" সেকেন্ড বাকি";if(sec>=30){clearInterval(iv);txt.innerText="✅ শেষ! এখন ক্লেইম করো";document.getElementById("adClaimBtn").disabled=false}},1000)
-  }
+}
 function getMyRefLink(){if(!users[current])return "";return "https://mkmizankhan767-beep.github.io/earn999/?ref="+users[current].myId}
 function copyRefLink(){navigator.clipboard.writeText(getMyRefLink()).then(()=>alert("✅ রেফার লিংক কপি হইছে!"))}
 function shareRef(){window.open("https://wa.me/?text="+encodeURIComponent("🔥 Earn999 এ জয়েন করো! "+getMyRefLink()),"_blank")}
