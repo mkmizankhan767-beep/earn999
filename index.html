@@ -221,7 +221,7 @@ function updateOneTimeButtons(){let map={'Telegram Join':['btnTelegram','statusT
 async function submitTask(name,amount,proofId){let proof=proofId?document.getElementById(proofId).value.trim():"Ad Watched 30s";if(proofId&&!proof){alert("❌ প্রমাণ দাও!");return}let already=tasks.find(t=>t.phone===current&&t.name===name&&t.date===todayStr());if(already){alert("❌ আজকে পাঠাইছো!");return}await saveTask({phone:current,name:name,amount:amount,proof:proof,status:"⏳ Pending",date:todayStr()});updateAll();alert("✅ পাঠানো হইছে!")}
 function copyAdminNumber(){navigator.clipboard.writeText(document.getElementById("adminNumber").innerText.trim()).then(()=>alert("✅ কপি হইছে"))}
 function watchAd(){
-  window.open('PASTE_YOUR_MONETAG_LINK_HERE','_blank'); // <-- এই ১ লাইন
+  window.open('https://uplcm.com/4/12468709'); // <-- এই ১ লাইন
   let btn=document.getElementById("adBtn");btn.disabled=true;
   let sec=0;let bar=document.getElementById("adBar");let txt=document.getElementById("adTimer");
   let iv=setInterval(()=>{sec++;bar.style.width=(sec/30*100)+"%";txt.innerText=(30-sec)+" সেকেন্ড বাকি";if(sec>=30){clearInterval(iv);txt.innerText="✅ শেষ! এখন ক্লেইম করো";document.getElementById("adClaimBtn").disabled=false}},1000)
